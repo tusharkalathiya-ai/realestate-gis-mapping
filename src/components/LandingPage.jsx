@@ -142,7 +142,23 @@ export default function LandingPage({ c, visual }) {
       </main>
 
       <footer className="foot">
-        <div className="wrap">© {new Date().getFullYear()} {c.brand}</div>
+        <div className="wrap">
+          {c.footer?.images && (
+            <ul className="foot-photos">
+              {c.footer.images.map((im) => (
+                <li key={im.src}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={im.src} alt={im.alt} width={900} height={560} loading="lazy" />
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="foot-row">
+            <strong>{c.brand}</strong>
+            {c.footer?.note && <span>{c.footer.note}</span>}
+            <small>© {new Date().getFullYear()} {c.brand}</small>
+          </div>
+        </div>
       </footer>
     </>
   );
