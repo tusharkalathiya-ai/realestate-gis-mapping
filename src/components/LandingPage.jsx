@@ -78,10 +78,20 @@ export default function LandingPage({ c }) {
 
         <section className="problem" aria-labelledby="problem-title">
           <div className="wrap">
-            <span className="label">{c.problem.label}</span>
-            <h2 id="problem-title">{c.problem.title}</h2>
-            <p className="sub">{c.problem.sub}</p>
-            {c.problem.quote && <blockquote>{c.problem.quote}</blockquote>}
+            <div className={c.problem.image ? "problem-split" : undefined}>
+              <div>
+                <span className="label">{c.problem.label}</span>
+                <h2 id="problem-title">{c.problem.title}</h2>
+                <p className="sub">{c.problem.sub}</p>
+                {c.problem.quote && <blockquote>{c.problem.quote}</blockquote>}
+              </div>
+              {c.problem.image && (
+                <figure className="problem-photo">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.problem.image.src} alt={c.problem.image.alt} loading="lazy" style={{ objectPosition: c.problem.image.pos || "center" }} />
+                </figure>
+              )}
+            </div>
             {c.problem.cards && (
               <div className="cards cards-light" data-count={c.problem.cards.length}>
                 {c.problem.cards.map(([t, d]) => (

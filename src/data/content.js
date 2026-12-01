@@ -20,8 +20,8 @@ export const content = {
     sub: "Find any property, see what is on each floor and what is around it. No more digging through property records and dashboards.",
     primary: { label: "View live demo", href: DEMO, external: true },
     secondary: { label: "Book a demo", href: CONTACT },
-    bg: "/images/aerial-neighbourhood.webp", // Unsplash Gup8MCvSsf0, aerial neighbourhood (Unsplash License)
-    bgPos: "center 45%",
+    bg: "/images/hero-city.webp", // Unsplash photo-1771450092348-5f33e2cc2963, aerial view of a city skyline at dusk (Unsplash License)
+    bgPos: "center 40%",
   },
   product: {
     src: "/images/gis-map-product.jpg",
@@ -48,6 +48,8 @@ export const content = {
     title: "Your assets live in records, not on a map",
     sub: "Property records and dashboards cannot show where things are.",
     quote: "“What do we own near this site?” should not take a manual lookup.",
+    // Unsplash photo-1776066361565-d0a6cac89c9b, aerial view of a circular housing development (Unsplash License)
+    image: { src: "/images/panel-housing.webp", alt: "Aerial view of a housing development with roads, plots and canals", pos: "center 40%" },
   },
   dark: {
     title: "One map. Four data layers.",
