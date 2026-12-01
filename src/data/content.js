@@ -59,14 +59,18 @@ export const content = {
       ["Surrounding infrastructure", "Context to help users understand each property in relation to its surroundings."],
     ],
   },
-  cta: { title: "See it on your own portfolio", sub: "Try the live demo.", label: "View live demo", href: DEMO, external: true },
-  footer: {
-    note: "Interactive GIS mapping for real estate assets.",
+  cta: {
+    title: "See it on your own portfolio",
+    sub: "Try the live demo.",
+    label: "View live demo",
+    href: DEMO,
+    external: true,
     // Unsplash photos, Unsplash License: photo-1476385822777-70eabacbd41f, photo-1498141321056-776a06214e24, photo-1499310392581-322cec0355a6
     images: [
-      { src: "/images/footer-1.webp", alt: "Aerial view of a town with roads, housing plots and farmland" },
-      { src: "/images/footer-2.webp", alt: "Bird's-eye view of a residential neighbourhood with streets and plots" },
-      { src: "/images/footer-3.webp", alt: "Aerial view of houses and roads in a residential area" },
+      { src: "/images/closing-1.webp", alt: "Aerial view of a town with roads, housing plots and farmland" },
+      { src: "/images/closing-2.webp", alt: "Bird's-eye view of a residential neighbourhood with streets and plots" },
+      { src: "/images/closing-3.webp", alt: "Aerial view of houses and roads in a residential area" },
     ],
   },
+  footer: { note: "Interactive GIS mapping for real estate assets." },
 };

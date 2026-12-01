@@ -81,20 +81,22 @@ blockquote { max-width: 640px; margin-top: 28px; padding: 2px 0 2px 20px; border
 .final { padding: clamp(64px, 8vw, 104px) 0; background: var(--blue); color: #fff; text-align: center; }
 .final .wrap { display: flex; flex-direction: column; align-items: center; }
 .final p { margin: 14px 0 28px; font-size: 17px; color: #ffffffe0; }
-.foot { padding: clamp(32px, 5vw, 56px) 0 28px; background: var(--black); color: #ffffffa6; font-size: 14px; }
-.foot-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 2vw, 20px); margin: 0 0 clamp(24px, 3vw, 36px); padding: 0; list-style: none; }
-.foot-photos li { overflow: hidden; border-radius: 14px; aspect-ratio: 16 / 10; background: #151a24; }
-.foot-photos img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.foot-photos li:hover img { transform: scale(1.04); }
-.foot-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; padding-top: 20px; border-top: 1px solid #ffffff1f; }
+/* Photos inside the blue closing section */
+.final-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 2vw, 20px); width: 100%; margin: clamp(36px, 5vw, 56px) 0 0; padding: 0; list-style: none; }
+.final-photos li { overflow: hidden; border-radius: 14px; aspect-ratio: 16 / 10; background: #2548b8; box-shadow: 0 18px 36px -18px #0b13208c; }
+.final-photos img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.final-photos li:hover img { transform: scale(1.04); }
+
+.foot { padding: 28px 0; background: var(--black); color: #ffffffa6; font-size: 14px; }
+.foot-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
 .foot-row strong { color: #fff; font-size: 16px; font-weight: 500; }
 .foot-row small { margin-left: auto; font-size: 13px; }
 @media (max-width: 640px) {
-  .foot-photos { grid-template-columns: 1fr; }
-  .foot-photos li { aspect-ratio: 16 / 9; }
+  .final-photos { grid-template-columns: 1fr; }
+  .final-photos li { aspect-ratio: 16 / 9; }
   .foot-row small { margin-left: 0; width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .foot-photos img { transition: none; } .foot-photos li:hover img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .final-photos img { transition: none; } .final-photos li:hover img { transform: none; } }
 
 @media (max-width: 860px) {
   .cards[data-count="4"] { grid-template-columns: repeat(2, 1fr); }
