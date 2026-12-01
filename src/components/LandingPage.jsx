@@ -25,7 +25,7 @@ export default function LandingPage({ c }) {
       </header>
 
       <main>
-        <section className="hero" style={{ "--hero-bg": `url(${c.hero.bg})`, "--hero-pos": c.hero.bgPos || "center" }}>
+        <section className="hero" style={{ "--hero-bg": `url(${c.hero.bg})`, "--hero-pos": c.hero.bgPos || "center", ...(c.hero.tint && { "--tint-top": c.hero.tint[0], "--tint-mid": c.hero.tint[1], "--tint-bot": c.hero.tint[2] }) }}>
           <div className="wrap hero-in">
             <h1>
               {c.hero.title[0]}
