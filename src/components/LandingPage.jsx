@@ -132,21 +132,16 @@ export default function LandingPage({ c, visual }) {
           </div>
         </section>
 
-        <section className="final" id="contact" aria-labelledby="final-title">
+        <section
+          className={`final${c.cta.bg ? " final-bg" : ""}`}
+          id="contact"
+          aria-labelledby="final-title"
+          style={c.cta.bg ? { "--final-bg": `url(${c.cta.bg.src})`, "--final-pos": c.cta.bg.pos || "center" } : undefined}
+        >
           <div className="wrap">
             <h2 id="final-title">{c.cta.title}</h2>
             <p>{c.cta.sub}</p>
             <Cta href={c.cta.href} external={c.cta.external} className="btn-white">{c.cta.label}</Cta>
-            {c.cta.images && (
-              <ul className="final-photos">
-                {c.cta.images.map((im) => (
-                  <li key={im.src}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={im.src} alt={im.alt} width={900} height={560} loading="lazy" />
-                  </li>
-                ))}
-              </ul>
-            )}
           </div>
         </section>
       </main>
