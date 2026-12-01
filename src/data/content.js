@@ -28,7 +28,6 @@ export const content = {
     alt: "Real Estate OS map showing a 3D building with its floors and offices listed",
     width: 1280,
     height: 720,
-    address: "realestate-os-mocha.vercel.app/map",
   },
   stats: [
     ["4", "Data layers in a single view"],
