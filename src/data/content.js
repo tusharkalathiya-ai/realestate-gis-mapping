@@ -1,0 +1,62 @@
+// All the text, numbers, links and images for this page live here.
+// Booking / contact link: set NEXT_PUBLIC_CONTACT_URL (for example a mailto: link or a booking page).
+import { CONTACT } from "@/lib/site";
+
+const DEMO = "https://realestate-os-mocha.vercel.app/map";
+
+export const content = {
+  brand: "Real Estate OS",
+  seo: {
+    title: "GIS Mapping for Real Estate Asset Intelligence",
+    description: "See every property, land parcel and the infrastructure around it on one interactive map. GIS-based real estate asset intelligence from Real Estate OS.",
+    headline: "Bringing real estate assets to life through interactive GIS mapping",
+    keywords: ["GIS mapping", "real estate GIS", "geospatial intelligence", "land parcel mapping", "property visualization", "Real Estate OS"],
+    image: "/images/gis-map-product.jpg",
+    imageAlt: "Real Estate OS map showing a 3D building with its floors and offices listed",
+  },
+  nav: { label: "View live demo", href: DEMO, external: true },
+  hero: {
+    title: ["See every asset you own,", "on one map"],
+    sub: "Find any property, see what is on each floor and what is around it. No more digging through property records and dashboards.",
+    primary: { label: "View live demo", href: DEMO, external: true },
+    secondary: { label: "Book a demo", href: CONTACT },
+    bg: "/images/aerial-neighbourhood.webp", // Unsplash Gup8MCvSsf0, aerial neighbourhood (Unsplash License)
+    bgPos: "center 45%",
+  },
+  product: {
+    src: "/images/gis-map-product.jpg",
+    alt: "Real Estate OS map showing a 3D building with its floors and offices listed",
+    width: 1280,
+    height: 720,
+    address: "realestate-os-mocha.vercel.app/map",
+  },
+  stats: [
+    ["4", "Data layers in a single view"],
+    ["3D", "Buildings with floors and offices"],
+    ["1 map", "For properties, land parcels and surroundings"],
+  ],
+  features: {
+    title: "Built for teams managing large property portfolios",
+    cards: [
+      ["Search", "Find a place, company, owner or office number straight from the map."],
+      ["Filter", "Narrow listings by status, BHK and price, and switch map layers on or off."],
+      ["Explore", "See the infrastructure around any asset, from schools and hospitals to metro and roads."],
+    ],
+  },
+  problem: {
+    label: "The problem",
+    title: "Your assets live in records, not on a map",
+    sub: "Property records and dashboards cannot show where things are.",
+    quote: "“What do we own near this site?” should not take a manual lookup.",
+  },
+  dark: {
+    title: "One map. Four data layers.",
+    cards: [
+      ["Geographical data", "Location-based information to establish the geographical context of real-estate assets."],
+      ["Land parcel information", "Mapped land parcels for easier geographical identification and exploration."],
+      ["Property information", "Associated property and asset details, available right on the map."],
+      ["Surrounding infrastructure", "Context to help users understand each property in relation to its surroundings."],
+    ],
+  },
+  cta: { title: "See it on your own portfolio", sub: "Try the live demo.", label: "View live demo", href: DEMO, external: true },
+};

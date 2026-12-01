@@ -1,6 +1,6 @@
-# GIS Mapping for Real Estate
+# Real Estate OS: GIS Mapping
 
-A standalone single-page site (Next.js 14). It has no dependency on the main StellarMind website.
+A standalone single-page site (Next.js 14, no other dependencies on any other site).
 
 ```bash
 npm install
@@ -8,9 +8,6 @@ npm run dev      # http://localhost:3000
 npm run build
 ```
 
-Optional environment variables:
-
-- `NEXT_PUBLIC_SITE_URL`: public address of this site (canonical links, previews). Defaults to the Vercel production URL.
-- `NEXT_PUBLIC_CONTACT_URL`: where "Book a Demo" links to. Defaults to https://stellarmind.ai/contact.
-
-Content lives in `src/data/study.js`; images in `public/impact-studies/`.
+- Content (text, numbers, links): `src/data/content.js`
+- Images: `public/images/`
+- Environment variables (optional): `NEXT_PUBLIC_SITE_URL` (public address, used for canonical links and previews), `NEXT_PUBLIC_CONTACT_URL` (where "Book a demo" goes, for example a `mailto:` link or booking page).

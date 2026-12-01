@@ -1,44 +1,41 @@
-import { ImpactStudy } from "@/components/ImpactStudy";
-import { study as s } from "@/data/study";
+import LandingPage from "@/components/LandingPage";
+import { content as c } from "@/data/content";
 import { SITE_URL } from "@/lib/site";
 
+const { seo } = c;
+
 export const metadata = {
-  title: s.seoTitle,
-  description: s.description,
-  keywords: s.keywords,
+  title: seo.title,
+  description: seo.description,
+  keywords: seo.keywords,
   alternates: { canonical: SITE_URL },
   openGraph: {
-    title: s.headline,
-    description: s.description,
+    title: seo.headline,
+    description: seo.description,
     url: SITE_URL,
-    type: "article",
+    siteName: c.brand,
+    type: "website",
     locale: "en_IN",
-    images: [{ url: s.image, width: 1280, height: 720, alt: s.imageAlt }],
-    videos: [{ url: s.video.src, width: s.video.width, height: s.video.height, type: "video/mp4" }],
+    images: [{ url: seo.image, width: 1280, height: 720, alt: seo.imageAlt }],
   },
-  twitter: { card: "summary_large_image", title: s.headline, description: s.description, images: [s.image] },
+  twitter: { card: "summary_large_image", title: seo.headline, description: seo.description, images: [seo.image] },
 };
 
 export default function Page() {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: s.title,
-    alternativeHeadline: s.headline,
-    description: s.description,
-    keywords: s.keywords.join(", "),
-    image: { "@type": "ImageObject", url: SITE_URL + s.image, caption: s.imageAlt },
+    "@type": "WebPage",
+    name: seo.title,
+    description: seo.description,
     url: SITE_URL,
+    image: SITE_URL + seo.image,
     inLanguage: "en-IN",
-    datePublished: "2026-11-19",
-    dateModified: "2026-11-19",
-    author: { "@type": "Organization", name: "StellarMind" },
-    publisher: { "@type": "Organization", name: "StellarMind" },
+    about: { "@type": "Thing", name: c.brand },
   };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <ImpactStudy study={s} />
+      <LandingPage c={c} />
     </>
   );
 }
