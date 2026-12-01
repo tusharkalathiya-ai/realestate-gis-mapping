@@ -12,7 +12,8 @@ function Cta({ href, external, className, children }) {
   );
 }
 
-export default function LandingPage({ c }) {
+// `visual` (optional) replaces the product image with a custom component.
+export default function LandingPage({ c, visual }) {
   return (
     <>
       <header className="top">
@@ -44,14 +45,20 @@ export default function LandingPage({ c }) {
 
         <div className="wrap">
           <figure className="product">
-            {c.product.address && (
-              <div className="product-bar" aria-hidden="true">
-                <i /><i /><i />
-                <span>{c.product.address}</span>
-              </div>
+            {visual ? (
+              visual
+            ) : (
+              <>
+                {c.product.address && (
+                  <div className="product-bar" aria-hidden="true">
+                    <i /><i /><i />
+                    <span>{c.product.address}</span>
+                  </div>
+                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={c.product.src} alt={c.product.alt} width={c.product.width} height={c.product.height} />
+              </>
             )}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={c.product.src} alt={c.product.alt} width={c.product.width} height={c.product.height} />
           </figure>
 
           <dl className="stats" aria-label="Key figures">

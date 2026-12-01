@@ -1,4 +1,5 @@
 import LandingPage from "@/components/LandingPage";
+import ParcelMap from "@/components/ParcelMap";
 import { content as c } from "@/data/content";
 import { SITE_URL } from "@/lib/site";
 
@@ -35,7 +36,7 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <LandingPage c={c} />
+      <LandingPage c={c} visual={<ParcelMap />} />
     </>
   );
 }
