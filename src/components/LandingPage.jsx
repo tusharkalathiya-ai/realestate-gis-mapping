@@ -1,8 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
 import "./landing.css";
 
-// A link that opens in a new tab when it leaves the site.
+// A link that opens in a new tab when it leaves the site. Without an href it is a plain button.
 function Cta({ href, external, className, children }) {
+  if (!href) return <button type="button" className={`btn ${className}`}>{children}</button>;
   const ext = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
     <a href={href} className={`btn ${className}`} {...ext}>

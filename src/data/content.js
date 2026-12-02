@@ -12,10 +12,12 @@ export const content = {
     image: "/images/gis-map-product.jpg",
     imageAlt: "Real Estate OS map showing a 3D building with its floors and offices listed",
   },
+  nav: { label: "View live demo" }, // no href: shown as a button with no link
   hero: {
     title: ["See every asset you own,", "on one map"],
     sub: "Find any property, see what is on each floor and what is around it. No more digging through property records and dashboards.",
-    primary: { label: "Book a demo", href: CONTACT },
+    primary: { label: "View live demo" },
+    secondary: { label: "Book a demo", href: CONTACT },
     bg: "/images/hero-city.webp", // Unsplash photo-1771450092348-5f33e2cc2963, aerial view of a city skyline at dusk (Unsplash License)
     bgPos: "center 40%",
   },
@@ -57,9 +59,8 @@ export const content = {
   },
   cta: {
     title: "See it on your own portfolio",
-    sub: "Book a demo with your own properties and land parcels.",
-    label: "Book a demo",
-    href: CONTACT,
+    sub: "Try the live demo.",
+    label: "View live demo",
     // Background photo (decorative). Unsplash photo-1476385822777-70eabacbd41f, aerial view of a town with roads and housing plots (Unsplash License)
     bg: { src: "/images/closing-bg.webp", pos: "center 40%" },
   },
