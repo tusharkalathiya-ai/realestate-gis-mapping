@@ -19,9 +19,11 @@ export default function LandingPage({ c, visual }) {
       <header className="top">
         <div className="wrap top-in">
           <span className="brand">{c.brand}</span>
-          <Cta href={c.nav.href} external={c.nav.external} className="btn-white btn-sm">
-            {c.nav.label} <ArrowUpRight size={14} aria-hidden="true" />
-          </Cta>
+          {c.nav && (
+            <Cta href={c.nav.href} external={c.nav.external} className="btn-white btn-sm">
+              {c.nav.label} <ArrowUpRight size={14} aria-hidden="true" />
+            </Cta>
+          )}
         </div>
       </header>
 

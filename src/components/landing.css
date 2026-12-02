@@ -21,7 +21,7 @@ a:focus-visible { outline: 3px solid #7d9bff; outline-offset: 3px; }
 .btn-white:hover { background: #e8eefc; }
 
 /* Header: sits over the hero */
-.top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; color: #fff; border-bottom: 1px solid #ffffff1f; }
+.top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; color: #fff; }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
 .brand { font-size: 17px; font-weight: 500; letter-spacing: -.01em; }
 
