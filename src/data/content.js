@@ -32,7 +32,59 @@ export const content = {
     ["3D", "Buildings with floors and offices"],
     ["1 map", "For properties, land parcels and surroundings"],
   ],
+  glance: [
+    ["Industry", "Real Estate"],
+    ["Solution", "GIS-Based Real Estate Asset Intelligence"],
+    ["Platform", "Real Estate OS"],
+    ["Scope", "Interactive GIS mapping and property visualization"],
+  ],
+  problem: {
+    label: "The problem",
+    title: "Your assets live in records, not on a map",
+    sub: "Property records and dashboards cannot show where things are.",
+    body: [
+      "Real-estate assets are closely connected to their geographical locations. Understanding land parcels, property locations and surrounding infrastructure requires more than conventional property records and dashboards.",
+      "Without an interactive geographical view, exploring individual assets and understanding their spatial relationships can become difficult.",
+    ],
+    quote: "“What do we own near this site?” should not take a manual lookup.",
+    // Unsplash photo-1776066361565-d0a6cac89c9b, aerial view of a circular housing development (Unsplash License)
+    image: { src: "/images/panel-housing.webp", alt: "Aerial view of a housing development with roads, plots and canals", pos: "center 40%" },
+  },
+  showcase: {
+    label: "What we built",
+    title: "From geographical data to interactive property exploration",
+    sub: "An interactive GIS mapping experience to navigate geographical assets, identify properties and access associated information through one interface.",
+    video: {
+      src: "https://res.cloudinary.com/dehfoxtfr/video/upload/q_auto,vc_auto/GIS_mapping_-_with_problem_statement_y1jabs.mp4",
+      poster: "https://res.cloudinary.com/dehfoxtfr/video/upload/so_65,w_1280,q_auto,f_jpg/GIS_mapping_-_with_problem_statement_y1jabs.jpg",
+      address: "Real Estate OS map",
+      width: 1920,
+      height: 1080,
+    },
+    steps: [
+      ["01", "Explore", "Navigate geographical assets through an interactive map, making property locations easier to visualize and explore."],
+      ["02", "Identify", "Select mapped properties and land parcels to identify individual assets and access their associated information."],
+      ["03", "Visualize", "Understand how properties are distributed and how they relate to surrounding locations in one mapping experience."],
+    ],
+  },
+  foundation: {
+    label: "The data foundation",
+    title: "Connecting geographical information with property intelligence",
+    sub: "An effective GIS experience requires geographical information and associated property data to work together.",
+    cards: [
+      // rawpixel, CC0: https://www.rawpixel.com/image/5918910/image-public-domain-free-city
+      ["Geographical data", "Location-based information to establish the geographical context of real-estate assets.", { src: "/images/layer-geographical.webp", alt: "A city stretching to the coast, seen from above" }],
+      // wordpress, CC0: https://wordpress.org/photos/photo/9416222100/
+      ["Land parcel information", "Mapped land parcels for easier geographical identification and exploration.", { src: "/images/layer-parcels.webp", alt: "Aerial view of farmland divided into long plots" }],
+      // rawpixel, CC0: https://www.rawpixel.com/image/5924966/photo-image-public-domain-glass-business
+      ["Property information", "Associated property and asset details accessible through the interactive mapping interface.", { src: "/images/layer-property.webp", alt: "Office towers seen from street level" }],
+      // rawpixel, CC0: https://www.rawpixel.com/image/3343089/free-photo-image-view-shanghai-city-highway
+      ["Surrounding infrastructure", "Geographical context to help users understand properties in relation to their surroundings.", { src: "/images/layer-infrastructure.webp", alt: "Aerial view of a multi-level road interchange" }],
+    ],
+    outro: "Together, these layers create an interactive foundation for exploring real-estate assets geographically.",
+  },
   features: {
+    label: "Capabilities",
     title: "Built for teams managing large property portfolios",
     cards: [
       ["Search", "Find a place, company, owner or office number straight from the map."],
@@ -40,21 +92,15 @@ export const content = {
       ["Explore", "See the infrastructure around any asset, from schools and hospitals to metro and roads."],
     ],
   },
-  problem: {
-    label: "The problem",
-    title: "Your assets live in records, not on a map",
-    sub: "Property records and dashboards cannot show where things are.",
-    quote: "“What do we own near this site?” should not take a manual lookup.",
-    // Unsplash photo-1776066361565-d0a6cac89c9b, aerial view of a circular housing development (Unsplash License)
-    image: { src: "/images/panel-housing.webp", alt: "Aerial view of a housing development with roads, plots and canals", pos: "center 40%" },
-  },
-  dark: {
-    title: "One map. Four data layers.",
-    cards: [
-      ["Geographical data", "Location-based information to establish the geographical context of real-estate assets."],
-      ["Land parcel information", "Mapped land parcels for easier geographical identification and exploration."],
-      ["Property information", "Associated property and asset details, available right on the map."],
-      ["Surrounding infrastructure", "Context to help users understand each property in relation to its surroundings."],
+  outcome: {
+    // rawpixel, CC0: https://www.rawpixel.com/image/3283573/free-photo-image-new-york-skyline-city
+    image: { src: "/images/outcome-city.webp", alt: "City skyline at sunset seen from a high viewpoint" },
+    label: "The outcome",
+    title: "Making geographical intelligence accessible for real estate",
+    body: [
+      "The GIS mapping implementation introduced a more interactive approach to real-estate asset visualization.",
+      "Instead of relying solely on conventional property information, users can explore geographical assets through an interactive map and access associated information in context.",
+      "The result is a unified exploration experience that supports property visibility, asset identification and informed real-estate decision-making.",
     ],
   },
   cta: {

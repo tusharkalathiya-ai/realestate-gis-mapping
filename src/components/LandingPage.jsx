@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import VideoPlayer from "./VideoPlayer";
 import "./landing.css";
 
 // A link that opens in a new tab when it leaves the site. Without an href it is a plain button.
@@ -10,6 +11,35 @@ function Cta({ href, external, className, children }) {
       {children}
       {external && <span className="sr">(opens in a new tab)</span>}
     </a>
+  );
+}
+
+// Every section opens the same way: small label, heading, lead text.
+function Head({ id, label, title, sub }) {
+  return (
+    <div className="head">
+      <span className="label">{label}</span>
+      <h2 id={id}>{title}</h2>
+      {sub && <p className="lead">{sub}</p>}
+    </div>
+  );
+}
+
+function Cards({ items, numbered }) {
+  return (
+    <div className="cards" data-count={items.length}>
+      {items.map(([t, d, img], i) => (
+        <article key={t}>
+          {img && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="card-img" src={img.src} alt={img.alt} width="900" height="600" loading="lazy" />
+          )}
+          {numbered && <span className="num">{String(i + 1).padStart(2, "0")}</span>}
+          <h3>{t}</h3>
+          <p>{d}</p>
+        </article>
+      ))}
+    </div>
   );
 }
 
@@ -36,7 +66,7 @@ export default function LandingPage({ c, visual }) {
               <br />
               {c.hero.title[1]}
             </h1>
-            <p>{c.hero.sub}</p>
+            <p className="lead">{c.hero.sub}</p>
             <div className="hero-actions">
               <Cta href={c.hero.primary.href} external={c.hero.primary.external} className="btn-blue">{c.hero.primary.label}</Cta>
               {c.hero.secondary && (
@@ -73,66 +103,103 @@ export default function LandingPage({ c, visual }) {
             ))}
           </dl>
 
-          <section className="features" aria-labelledby="features-title">
-            <h2 id="features-title">{c.features.title}</h2>
-            <div className="cards" data-count={c.features.cards.length}>
-              {c.features.cards.map(([t, d]) => (
-                <article key={t}>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </article>
+          <section className="glance" aria-labelledby="glance-title">
+            <h2 id="glance-title" className="label">At a glance</h2>
+            <dl data-count={c.glance.length}>
+              {c.glance.map(([t, d]) => (
+                <div key={t}>
+                  <dt>{t}</dt>
+                  <dd>{d}</dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </section>
         </div>
 
-        <section className="problem" aria-labelledby="problem-title">
+        <section className="section tone-grey" aria-labelledby="problem-title">
           <div className="wrap">
-            <div className={c.problem.image ? "problem-split" : undefined}>
+            <div className={c.problem.image ? "split" : undefined}>
               <div>
-                <span className="label">{c.problem.label}</span>
-                <h2 id="problem-title">{c.problem.title}</h2>
-                <p className="sub">{c.problem.sub}</p>
+                <Head id="problem-title" label={c.problem.label} title={c.problem.title} sub={c.problem.sub} />
+                {c.problem.body?.map((p) => <p key={p} className="body">{p}</p>)}
                 {c.problem.quote && <blockquote>{c.problem.quote}</blockquote>}
               </div>
               {c.problem.image && (
-                <figure className="problem-photo">
+                <figure className="photo">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={c.problem.image.src} alt={c.problem.image.alt} loading="lazy" style={{ objectPosition: c.problem.image.pos || "center" }} />
                 </figure>
               )}
             </div>
-            {c.problem.cards && (
-              <div className="cards cards-light" data-count={c.problem.cards.length}>
-                {c.problem.cards.map(([t, d]) => (
-                  <article key={t}>
-                    <h3>{t}</h3>
-                    <p>{d}</p>
-                  </article>
-                ))}
-              </div>
-            )}
+            {c.problem.cards && <Cards items={c.problem.cards} />}
           </div>
         </section>
 
-        <section className="dark" aria-labelledby="dark-title">
+        <section className="section tone-navy" aria-labelledby="show-title">
           <div className="wrap">
-            <h2 id="dark-title">{c.dark.title}</h2>
-            {c.dark.sub && <p className="sub">{c.dark.sub}</p>}
-            {c.dark.chips && (
-              <ul className="chips">
-                {c.dark.chips.map(([t, tone]) => <li key={t} data-tone={tone}>{t}</li>)}
-              </ul>
-            )}
-            <div className="cards cards-dark" data-count={c.dark.cards.length}>
-              {c.dark.cards.map(([t, d]) => (
-                <article key={t}>
+            <Head id="show-title" label={c.showcase.label} title={c.showcase.title} sub={c.showcase.sub} />
+          </div>
+          <div className="show-screen">
+            <VideoPlayer {...c.showcase.video} title={c.showcase.title} />
+          </div>
+          <div className="wrap">
+            <ol className="steps">
+              {c.showcase.steps.map(([n, t, d]) => (
+                <li key={n}>
+                  <span className="num">{n}</span>
                   <h3>{t}</h3>
                   <p>{d}</p>
-                </article>
+                </li>
               ))}
+            </ol>
+            {c.showcase.note && <p className="note">{c.showcase.note}</p>}
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="foundation-title">
+          <div className="wrap">
+            <Head id="foundation-title" label={c.foundation.label} title={c.foundation.title} sub={c.foundation.sub} />
+            <Cards items={c.foundation.cards} numbered />
+            <p className="note">{c.foundation.outro}</p>
+          </div>
+        </section>
+
+        <section className="section tone-grey" aria-labelledby="features-title">
+          <div className="wrap">
+            <Head id="features-title" label={c.features.label} title={c.features.title} sub={c.features.sub} />
+            <Cards items={c.features.cards} />
+          </div>
+        </section>
+
+        {c.dark && (
+          <section className="section tone-black" aria-labelledby="dark-title">
+            <div className="wrap">
+              <Head id="dark-title" label={c.dark.label} title={c.dark.title} sub={c.dark.sub} />
+              {c.dark.chips && (
+                <ul className="chips">
+                  {c.dark.chips.map(([t, tone]) => <li key={t} data-tone={tone}>{t}</li>)}
+                </ul>
+              )}
+              <Cards items={c.dark.cards} />
+            </div>
+          </section>
+        )}
+
+        <section className="section" aria-labelledby="outcome-title">
+          <div className="wrap split split-top">
+            <Head id="outcome-title" label={c.outcome.label} title={c.outcome.title} />
+            <div>
+              {c.outcome.body.map((p) => <p key={p} className="body">{p}</p>)}
             </div>
           </div>
+          {c.outcome.image && (
+            <div className="wrap">
+              <figure className="wide-photo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={c.outcome.image.src} alt={c.outcome.image.alt} width="1600" height="640" loading="lazy" />
+              </figure>
+            </div>
+          )}
         </section>
 
         <section
@@ -143,7 +210,7 @@ export default function LandingPage({ c, visual }) {
         >
           <div className="wrap">
             <h2 id="final-title">{c.cta.title}</h2>
-            <p>{c.cta.sub}</p>
+            <p className="lead">{c.cta.sub}</p>
             <Cta href={c.cta.href} external={c.cta.external} className="btn-white">{c.cta.label}</Cta>
           </div>
         </section>
@@ -152,7 +219,7 @@ export default function LandingPage({ c, visual }) {
       <footer className="foot">
         <div className="wrap">
           <div className="foot-row">
-            <strong>{c.brand}</strong>
+            <span className="brand">{c.brand}</span>
             {c.footer?.note && <span>{c.footer.note}</span>}
             <small>© {new Date().getFullYear()} {c.brand}</small>
           </div>
